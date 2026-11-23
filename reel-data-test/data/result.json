@@ -1,0 +1,89 @@
+{
+  "geslaagd": true,
+  "liftIndex": 2.52,
+  "medianIndexTop5": 2.08,
+  "medianIndexRest": 0.82,
+  "kansWillekeurigEvenGoed": 0.016,
+  "medianViewsTop5": 535,
+  "medianViewsRest": 205,
+  "gemiddeldeMedianViewsWillekeurigeTop5UitReels": 454,
+  "top5": [
+    {
+      "id": "8865859",
+      "format": "reel",
+      "views": 968,
+      "index": 3.77,
+      "hook": "Waarom gaat dezelfde fles in Nederland keer vijf? Reage"
+    },
+    {
+      "id": "8909802",
+      "format": "reel",
+      "views": 8350,
+      "index": 32.49,
+      "hook": "Waarom is water in de horeca niet gratis? Reageer met S"
+    },
+    {
+      "id": "8988154",
+      "format": "reel",
+      "views": 451,
+      "index": 1.75,
+      "hook": "Twee uur vertraging op Lissabon, en nu importeert Jaspe"
+    },
+    {
+      "id": "9030500",
+      "format": "reel",
+      "views": 413,
+      "index": 1.61,
+      "hook": "Een walvis at een pruim op en poepte de Azoren uit. Zo "
+    },
+    {
+      "id": "9156907",
+      "format": "reel",
+      "views": 535,
+      "index": 2.08,
+      "hook": "Blind zou je op Provence gokken. Het is saperavi uit Ge"
+    }
+  ],
+  "besteVijfWerkelijk": [
+    {
+      "id": "8909802",
+      "format": "reel",
+      "views": 8350,
+      "index": 32.49,
+      "gekozen": true,
+      "hook": "Waarom is water in de horeca niet gratis? Reageer met S"
+    },
+    {
+      "id": "8865859",
+      "format": "reel",
+      "views": 968,
+      "index": 3.77,
+      "gekozen": true,
+      "hook": "Waarom gaat dezelfde fles in Nederland keer vijf? Reage"
+    },
+    {
+      "id": "9069348",
+      "format": "reel",
+      "views": 813,
+      "index": 3.16,
+      "gekozen": false,
+      "hook": "Portugal keer twee, Frankrijk keer drie, Nederland keer"
+    },
+    {
+      "id": "9299339",
+      "format": "reel",
+      "views": 542,
+      "index": 2.11,
+      "gekozen": false,
+      "hook": "Jasper Smit van Halfes (@halfeswijnen) zit in Utrecht e"
+    },
+    {
+      "id": "9156907",
+      "format": "reel",
+      "views": 535,
+      "index": 2.08,
+      "gekozen": true,
+      "hook": "Blind zou je op Provence gokken. Het is saperavi uit Ge"
+    }
+  ]
+}

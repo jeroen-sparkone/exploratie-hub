@@ -1,0 +1,124 @@
+// Vooruit-test hooks, zie PROTOCOL-VOORUIT.md. Schrijft alleen naar data/vooruit.jsonl.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const pipeline = path.join(here, '..', '..', '_shared', 'pipeline');
+const runsDir = path.join(pipeline, 'blotato-dumps', 'runs');
+const registerPath = path.join(here, 'data', 'vooruit.jsonl');
+
+export const TARGET = 20;
+export const GROUPS = { vraag: 'hoog', verhaal: 'hoog', getal: 'laag', product: 'laag', verrassing: 'neutraal', cta: 'neutraal' };
+
+export const median = (values) => {
+  const s = [...values].sort((a, b) => a - b);
+  if (!s.length) return null;
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+export const isPodcast = (text) => /aflevering|sparks/i.test(text ?? '');
+export const hookKey = (text) => (text ?? '').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 120);
+
+export function isEligible(item, now) {
+  const target = item.draft?.target ?? {};
+  return String(item.account?.id) === '32003' && target.targetType === 'instagram' && target.mediaType === 'reel'
+    && !target.trial && Date.parse(item.scheduledAt) > now;
+}
+
+export function closestToDay7(rows) {
+  return rows.filter((r) => Number.isFinite(r.views) && r.days_since_post >= 5 && r.days_since_post <= 21)
+    .reduce((best, r) => (!best || Math.abs(r.days_since_post - 7) < Math.abs(best.days_since_post - 7) ? r : best), null);
+}
+
+function* combinations(list, k, start = 0, cur = []) {
+  if (cur.length === k) { yield cur; return; }
+  for (let i = start; i < list.length; i++) yield* combinations(list, k, i + 1, [...cur, i]);
+}
+
+export function verdict(measured) {
+  const hoog = measured.filter((r) => GROUPS[r.label] === 'hoog').map((r) => r.index);
+  const laag = measured.filter((r) => GROUPS[r.label] === 'laag').map((r) => r.index);
+  const base = { gemeten: measured.length, doel: TARGET, hoog: hoog.length, laag: laag.length };
+  if (measured.length < TARGET) return { ...base, uitslag: 'loopt nog' };
+  if (hoog.length < 5 || laag.length < 5) return { ...base, uitslag: 'onbeslist' };
+  const ratio = (a, b) => median(a) / median(b);
+  const observed = ratio(hoog, laag);
+  const all = [...hoog, ...laag];
+  let total = 0, asGood = 0;
+  for (const c of combinations(all, hoog.length)) {
+    const set = new Set(c);
+    total++;
+    if (ratio(c.map((i) => all[i]), all.filter((_, i) => !set.has(i))) >= observed) asGood++;
+  }
+  const kans = asGood / total;
+  return { ...base, verhouding: +observed.toFixed(2), kans: +kans.toFixed(3), uitslag: observed >= 1.3 && kans <= 0.1 ? 'geslaagd' : 'niet geslaagd' };
+}
+
+const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+const readRegister = () => (fs.existsSync(registerPath)
+  ? fs.readFileSync(registerPath, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
+
+function latestDump(prefix) {
+  for (const dir of fs.readdirSync(runsDir).filter((d) => /^\d{8}T/.test(d)).sort().reverse()) {
+    const file = fs.readdirSync(path.join(runsDir, dir)).find((f) => f.startsWith(prefix));
+    if (file) return { run: dir, items: readJson(path.join(runsDir, dir, file)).items };
+  }
+  throw new Error(`geen dump met ${prefix}`);
+}
+
+function scan() {
+  const { run, items } = latestDump('schedules-');
+  const known = new Set(readRegister().map((r) => r.scheduleId));
+  const open = items.filter((i) => isEligible(i, Date.now()) && !known.has(String(i.id)))
+    .sort((a, b) => a.scheduledAt.localeCompare(b.scheduledAt));
+  console.log(`dump ${run}: ${open.length} nog te labelen`);
+  for (const i of open) console.log(`${i.id} | ${i.scheduledAt} | ${i.draft.content.text.slice(0, 100).replace(/\s+/g, ' ')}`);
+}
+
+function add(id, label) {
+  if (!id || !GROUPS[label]) throw new Error(`gebruik: add <schedule-id> <${Object.keys(GROUPS).join('|')}>`);
+  const register = readRegister();
+  if (register.some((r) => r.scheduleId === String(id))) throw new Error(`${id} is al gelabeld`);
+  if (register.length >= TARGET) throw new Error(`register is vol (${TARGET})`);
+  const item = latestDump('schedules-').items.find((i) => String(i.id) === String(id));
+  if (!item) throw new Error(`${id} staat niet in de nieuwste dump`);
+  if (!isEligible(item, Date.now())) throw new Error(`${id} telt niet mee: geen gewone @vinovonk-reel of al voorbij de geplande tijd`);
+  const text = item.draft.content.text;
+  const row = {
+    scheduleId: String(id), scheduledAt: item.scheduledAt, gelabeldOp: new Date().toISOString(), label,
+    podcast: isPodcast(text), collab: (item.draft.target.collaborators ?? []).length > 0,
+    hook: text.slice(0, 160).replace(/\s+/g, ' '), hookKey: hookKey(text),
+  };
+  fs.appendFileSync(registerPath, `${JSON.stringify(row)}\n`);
+  console.log(`vastgelegd: ${id} ${label} podcast=${row.podcast} collab=${row.collab}`);
+}
+
+function score() {
+  const register = readRegister();
+  const history = [...readJson(path.join(here, 'data/train.json')), ...readJson(path.join(here, 'data/truth.json'))].filter((r) => r.format === 'reel');
+  const baseline = (podcast) => median(history.filter((r) => isPodcast(r.caption) === podcast).map((r) => r.views));
+  const posts = latestDump('posts-').items.filter((p) => String(p.account?.id) === '32003' && p.state?.type === 'published');
+  const perf = fs.readFileSync(path.join(pipeline, 'performance.jsonl'), 'utf8').trim().split('\n')
+    .map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((r) => r?.platform === 'instagram');
+  const measured = [];
+  let published = 0;
+  for (const r of register) {
+    const post = posts.find((p) => hookKey(p.text) === r.hookKey && Math.abs(Date.parse(p.postTime) - Date.parse(r.scheduledAt)) < 2 * 864e5);
+    if (!post) continue;
+    published++;
+    const m = closestToDay7(perf.filter((x) => String(x.postId) === String(post.id)));
+    if (m) measured.push({ ...r, postId: String(post.id), views: m.views, index: m.views / baseline(r.podcast) });
+  }
+  console.log(JSON.stringify({ gelabeld: register.length, gepubliceerd: published, ...verdict(measured) }));
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const [cmd, ...args] = process.argv.slice(2);
+  try {
+    if (cmd === 'scan') scan();
+    else if (cmd === 'add') add(...args);
+    else if (cmd === 'score') score();
+    else throw new Error('gebruik: scan | add <schedule-id> <label> | score');
+  } catch (e) { console.error(e.message); process.exit(1); }
+}
