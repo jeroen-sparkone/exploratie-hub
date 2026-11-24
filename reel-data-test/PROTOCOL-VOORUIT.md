@@ -49,6 +49,14 @@ reel geldt als teaser of kaart als het keyword in de caption, of het schedule-id
   voor een gefilmde reel is gebruikt, wordt als teaser uitgesloten.
 - De drie reels van 23-11 staan niet in de wachtrij en blijven meedoen.
 
+## Wijziging 24-11-2026 (2), vóór de eerste meting
+
+De baseline komt uit `data-herzien/` in plaats van `data/`. In `performance.jsonl` hingen 49
+metingen aan de verkeerde post, omdat `pull-performance.mjs` op platform plus minuut koppelde
+zonder naar het account of de soort media te kijken. Na het herstel zijn er 26 eerdere gefilmde
+reels in plaats van 23. De mediaan is 496,5 views met een podcastvermelding (was 451) en 374
+zonder (was 347).
+
 ## Gebruik
 
 ```bash

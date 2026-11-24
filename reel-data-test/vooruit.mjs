@@ -113,7 +113,8 @@ function add(id, label) {
 function score() {
   const register = readRegister();
   const queue = readQueue();
-  const history = [...readJson(path.join(here, 'data/train.json')), ...readJson(path.join(here, 'data/truth.json'))]
+  // data-herzien: dezelfde reels na het herstel van de koppelfout in performance.jsonl (24-11-2026).
+  const history = [...readJson(path.join(here, 'data-herzien/train.json')), ...readJson(path.join(here, 'data-herzien/truth.json'))]
     .filter((r) => r.format === 'reel' && !isRendered(r.caption, null, queue));
   const baseline = (podcast) => median(history.filter((r) => isPodcast(r.caption) === podcast).map((r) => r.views));
   const posts = latestDump('posts-').items.filter((p) => String(p.account?.id) === '32003' && p.state?.type === 'published');

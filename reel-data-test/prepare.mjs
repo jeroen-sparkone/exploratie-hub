@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const pipeline = path.join(here, '..', '..', '_shared', 'pipeline');
 const dump = path.join(pipeline, 'blotato-dumps/runs/20261122T202505163Z--funnel-selfheal--47244/posts-2026-11-22.json');
-const out = path.join(here, 'data');
+// PREP_OUT: herberekening in een eigen map, zodat de vastgelegde invoer in data/ blijft staan.
+const out = path.join(here, process.env.PREP_OUT ?? 'data');
 fs.mkdirSync(out, { recursive: true });
 
 const median = (values) => {

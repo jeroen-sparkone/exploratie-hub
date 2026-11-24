@@ -1,0 +1,22 @@
+{
+  "uitDeTestset": [
+    "8328020"
+  ],
+  "testset": 19,
+  "gekozenInTestset": 5,
+  "liftIndex": 2.5,
+  "kansIndex": 0.021,
+  "medianIndexTop": 1.95,
+  "medianIndexRest": 0.78,
+  "gewoneReels": 13,
+  "liftViewsBinnenGewoneReels": 1.43,
+  "kansBinnenGewoneReels": 0.063,
+  "medianIndexPerFormat": {
+    "reel": 1.6,
+    "trial": 0.24
+  },
+  "medianViewsLeerset": {
+    "reel": 275,
+    "trial": 109.5
+  }
+}
