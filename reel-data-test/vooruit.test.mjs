@@ -1,6 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { closestToDay7, isEligible, verdict } from './vooruit.mjs';
+import { captionKeyword, closestToDay7, isEligible, isRendered, verdict } from './vooruit.mjs';
+
+test('artikelteasers en kaarten uit de wachtrij vallen af, gefilmde reels niet', () => {
+  const queue = [
+    { type: 'articleTeaser', keyword: 'SCHAPTEST' },
+    { type: 'card', keyword: 'DRIEDRUIVEN' },
+    { type: 'talkingHead', keyword: 'ZWAREFLES' },
+    { type: 'articleTeaser', scheduleId: 999 },
+  ];
+  assert.equal(captionKeyword('1822. Zo oud. Reageer met ARGUESO en ik stuur'), 'ARGUESO');
+  assert.equal(captionKeyword('Typ ZEEKRAAL en ik stuur'), 'ZEEKRAAL');
+  assert.equal(isRendered('Reageer met SCHAPTEST en ik DM je het stuk.', '1', queue), true);
+  assert.equal(isRendered('Zet DRIEDRUIVEN in de comments', '1', queue), true);
+  assert.equal(isRendered('Reageer met ZWAREFLES en ik stuur', '1', queue), false);
+  assert.equal(isRendered('Geen keyword hier', '999', queue), true);
+  assert.equal(isRendered('Geen keyword hier', '1', queue), false);
+});
 
 const now = Date.parse('2026-11-23T12:00:00Z');
 const item = (target, scheduledAt = '2026-11-24T12:00:00Z', id = '32003') => ({ account: { id }, scheduledAt, draft: { target: { targetType: 'instagram', mediaType: 'reel', ...target } } });

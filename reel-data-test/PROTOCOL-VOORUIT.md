@@ -22,8 +22,8 @@ zin van de caption. Een label wordt niet meer gewijzigd.
 
 **Uitkomst:** views bij de meting die het dichtst bij dag 7 ligt, tussen dag 5 en dag 21.
 
-**Index:** views gedeeld door de mediaan van de 36 eerdere gewone reels met dezelfde
-podcaststatus.
+**Index:** views gedeeld door de mediaan van de eerdere gewone reels met dezelfde
+podcaststatus. Dat waren er eerst 36, sinds de wijziging van 24-11 nog 23.
 
 **Geslaagd als alle drie gelden, zodra 20 reels gemeten zijn:**
 1. Hoog en laag hebben elk minstens 5 reels.
@@ -33,6 +33,21 @@ podcaststatus.
 Te weinig reels in een groep betekent onbeslist. Geen van de stappen plant, wijzigt of publiceert
 iets. Het script leest de lokale dumps en `performance.jsonl`, en schrijft alleen naar
 `data/vooruit.jsonl`.
+
+## Wijziging 24-11-2026, vóór de eerste meting
+
+Artikelteasers en kaarten uit de video-pijplijn tellen niet mee, alleen zelf gefilmde reels. Een
+reel geldt als teaser of kaart als het keyword in de caption, of het schedule-id, in
+`_shared/pipeline/video-queue.jsonl` staat met type `articleTeaser` of `card`.
+
+- **Reden:** alle zeven reels die op 24-11 gepland stonden waren teasers. Ze openen met
+  "Reageer met …", zouden dus als `cta` nooit in de vergelijking komen, en hun opening is niet
+  bij het filmen gekozen.
+- **Baseline:** de 13 teasers vallen ook uit de 36 eerdere gewone reels, dus de index rekent
+  met de overige 23.
+- **Beperking:** de koppeling loopt via het keyword. Een keyword dat zowel voor een teaser als
+  voor een gefilmde reel is gebruikt, wordt als teaser uitgesloten.
+- De drie reels van 23-11 staan niet in de wachtrij en blijven meedoen.
 
 ## Gebruik
 

@@ -23,4 +23,10 @@ herkent. Het verschil komt voor een groot deel door format en podcastfragmenten.
 **Volgende stap als dit doorgaat:** label de komende 20 gewone reels vóór publicatie, noteer of
 het een podcastfragment is, en vergelijk pas na dag 7.
 
+**Aanvulling 24-11-2026:** 13 van de 36 gewone reels in deze terugblik waren artikelteasers uit
+de video-pijplijn. Daarvan droegen er 9 het label `getal` of `product`. Dat "getal en product
+doen het slecht" kan dus ook "teasers doen het slecht" betekenen. Bij de zelf gefilmde reels
+waren er 5 vraag- of verhaalhooks en 6 getal- of producthooks. De vooruit-test sluit teasers
+daarom uit.
+
 Opnieuw scoren: `node reel-data-test/score.mjs`

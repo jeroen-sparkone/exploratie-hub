@@ -18,6 +18,15 @@ export const median = (values) => {
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 };
 export const isPodcast = (text) => /aflevering|sparks/i.test(text ?? '');
+export const captionKeyword = (text) => ((text ?? '').match(/\b(?:Reageer(?: met)?|Typ|Zet)\s+([A-ZÀ-Ý0-9]{4,})\b/) ?? [])[1] ?? null;
+
+// Artikelteasers en kaarten komen uit de video-pijplijn, niet van de camera. Wijziging 24-11-2026.
+const RENDERED = new Set(['articleTeaser', 'card']);
+export function isRendered(text, scheduleId, queue) {
+  const keyword = captionKeyword(text);
+  return queue.some((q) => RENDERED.has(q.type)
+    && ((keyword && q.keyword?.toUpperCase() === keyword) || (scheduleId && String(q.scheduleId) === String(scheduleId))));
+}
 export const hookKey = (text) => (text ?? '').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 120);
 
 export function isEligible(item, now) {
@@ -56,6 +65,9 @@ export function verdict(measured) {
 }
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+const readJsonl = (file) => fs.readFileSync(file, 'utf8').trim().split('\n')
+  .map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+const readQueue = () => readJsonl(path.join(pipeline, 'video-queue.jsonl'));
 const readRegister = () => (fs.existsSync(registerPath)
   ? fs.readFileSync(registerPath, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 
@@ -70,9 +82,12 @@ function latestDump(prefix) {
 function scan() {
   const { run, items } = latestDump('schedules-');
   const known = new Set(readRegister().map((r) => r.scheduleId));
-  const open = items.filter((i) => isEligible(i, Date.now()) && !known.has(String(i.id)))
+  const queue = readQueue();
+  const candidates = items.filter((i) => isEligible(i, Date.now()) && !known.has(String(i.id)))
     .sort((a, b) => a.scheduledAt.localeCompare(b.scheduledAt));
-  console.log(`dump ${run}: ${open.length} nog te labelen`);
+  const rendered = candidates.filter((i) => isRendered(i.draft.content.text, i.id, queue));
+  const open = candidates.filter((i) => !rendered.includes(i));
+  console.log(`dump ${run}: ${open.length} nog te labelen, ${rendered.length} uitgesloten als artikelteaser of kaart`);
   for (const i of open) console.log(`${i.id} | ${i.scheduledAt} | ${i.draft.content.text.slice(0, 100).replace(/\s+/g, ' ')}`);
 }
 
@@ -85,6 +100,7 @@ function add(id, label) {
   if (!item) throw new Error(`${id} staat niet in de nieuwste dump`);
   if (!isEligible(item, Date.now())) throw new Error(`${id} telt niet mee: geen gewone @vinovonk-reel of al voorbij de geplande tijd`);
   const text = item.draft.content.text;
+  if (isRendered(text, id, readQueue())) throw new Error(`${id} is een artikelteaser of kaart uit de video-pijplijn en telt niet mee`);
   const row = {
     scheduleId: String(id), scheduledAt: item.scheduledAt, gelabeldOp: new Date().toISOString(), label,
     podcast: isPodcast(text), collab: (item.draft.target.collaborators ?? []).length > 0,
@@ -96,11 +112,12 @@ function add(id, label) {
 
 function score() {
   const register = readRegister();
-  const history = [...readJson(path.join(here, 'data/train.json')), ...readJson(path.join(here, 'data/truth.json'))].filter((r) => r.format === 'reel');
+  const queue = readQueue();
+  const history = [...readJson(path.join(here, 'data/train.json')), ...readJson(path.join(here, 'data/truth.json'))]
+    .filter((r) => r.format === 'reel' && !isRendered(r.caption, null, queue));
   const baseline = (podcast) => median(history.filter((r) => isPodcast(r.caption) === podcast).map((r) => r.views));
   const posts = latestDump('posts-').items.filter((p) => String(p.account?.id) === '32003' && p.state?.type === 'published');
-  const perf = fs.readFileSync(path.join(pipeline, 'performance.jsonl'), 'utf8').trim().split('\n')
-    .map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((r) => r?.platform === 'instagram');
+  const perf = readJsonl(path.join(pipeline, 'performance.jsonl')).filter((r) => r.platform === 'instagram');
   const measured = [];
   let published = 0;
   for (const r of register) {
@@ -110,7 +127,8 @@ function score() {
     const m = closestToDay7(perf.filter((x) => String(x.postId) === String(post.id)));
     if (m) measured.push({ ...r, postId: String(post.id), views: m.views, index: m.views / baseline(r.podcast) });
   }
-  console.log(JSON.stringify({ gelabeld: register.length, gepubliceerd: published, ...verdict(measured) }));
+  const baselines = { reels: history.length, podcast: baseline(true), overig: baseline(false) };
+  console.log(JSON.stringify({ gelabeld: register.length, gepubliceerd: published, ...verdict(measured), baseline: baselines }));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
