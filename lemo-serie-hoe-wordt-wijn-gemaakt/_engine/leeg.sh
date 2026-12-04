@@ -1,0 +1,3 @@
+#!/bin/sh
+# zwarte beelden en geluid per film: sh _engine/leeg.sh film-XX ...
+cd "$(dirname "$0")/.."; for f in "$@"; do for v in nl en ig; do O=$(ffmpeg -hide_banner -nostats -i $f/$f-$v.mp4 -af ebur128=peak=true -vf "blackdetect=d=0.04:pic_th=0.98" -f null - 2>&1); echo "$f $v $(echo "$O"|grep 'I:'|tail -1|tr -d ' ') $(echo "$O"|grep 'Peak:'|tail -1|tr -d ' ') $(echo "$O"|grep -o 'black_start.*')"; done; done

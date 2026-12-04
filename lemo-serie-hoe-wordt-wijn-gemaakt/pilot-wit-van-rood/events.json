@@ -1,0 +1,1 @@
+{"dur":40,"ev":[{"t":0,"type":"word"},{"t":4.5,"type":"whoosh"},{"t":5,"type":"pin","i":0},{"t":12,"type":"whoosh"},{"t":14,"type":"ignite","i":1},{"t":19,"type":"whoosh"},{"t":23,"type":"ignite","i":2},{"t":26,"type":"whoosh"},{"t":28,"type":"ignite","i":1},{"t":30.5,"type":"stat"},{"t":36,"type":"card"}]}
