@@ -19,11 +19,11 @@ verschil van 160 meter staat zo in het artikel.
 | 19,3–24,1 | Andere deur | Het beeld schuift naar een tweede poort, "Toscana IGT". Die gaat open met licht erachter en de druiven lopen naar binnen |
 | 24,1–29,1 | Twee wijngaarden | Twee heuvels, Campolungo (zand) en Caselli (galestro), met de stippellijn "+160 m" |
 | 29,1–33,5 | Prijs | €180 telt op, dan "tot €200" en "Is hij dat waard?" |
-| 33,5–38,1 | Eindkaart | Lux Vitis 2023, Tenuta Luce, Toscana IGT. IG: "Wil je mijn recensie lezen?", de chip "Reageer met LUXVITIS" en de DM-regel; web: "vinovonk.com". Onderaan staat "Fles ontvangen als persmonster" |
+| 33,5–38,1 | Eindkaart | Lux Vitis 2023, Tenuta Luce, Toscana IGT. IG: "Wil je mijn recensie lezen?", de chip "Reageer met LUXREGEL" en de DM-regel; web: "vinovonk.com". Onderaan staat "Fles ontvangen als persmonster" |
 
 ## Varianten
 
-- `lux-vitis-ig.mp4` (`?cta=ig`): voor Instagram. Vraagt een DM-automation op LUXVITIS die aan díe post vastzit.
+- `lux-vitis-ig.mp4` (`?cta=ig`): voor Instagram. Keyword LUXREGEL, eigen post-specifieke DM-automation. Niet LUXVITIS: dat is automation 45961 van de hoofdreel van 23-12.
 - `lux-vitis-web.mp4` (`?cta=web`): voor in het artikel, of voor een kanaal zonder keyword-funnel.
 
 ## Bouwen
@@ -37,5 +37,5 @@ camerabeweging zijn gemarkeerd als decor, omdat de controle elk tussengetal als 
 
 Stappen: events, muziek (`mix.py`), readcheck per variant, render op 24 fps, en een master op -14 LUFS.
 
-Er is nog niets ingepland. 18-12 is op @vinovonk vol (09:00 en 17:00), en de hoofdreel staat op 23-12 om 21:00. Een
+Ingepland 04-12 als trial reel op @vinovonk: 28-12-2026 19:00 (Blotato 8017689), DM-automation LUXREGEL 46741 als concept. Details in `_shared/pipeline/queue/lux-vitis-2023-socials.md`. De hoofdreel staat op 23-12 om 21:00. Een
 trial reel of een story telt niet mee voor de dagcap.

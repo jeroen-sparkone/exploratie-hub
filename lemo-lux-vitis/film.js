@@ -5,7 +5,7 @@ const W = 1080, H = 1920;
 const cv = document.getElementById('c'); cv.width = W; cv.height = H;
 const g = cv.getContext('2d');
 for (const f of ['900 40px NotoSerif', '500 40px Grotesk', '700 40px Grotesk']) await document.fonts.load(f, 'Brunello 95%');
-const QS = new URLSearchParams(location.search), IG = QS.get('cta') !== 'web', KEY = 'LUXVITIS';
+const QS = new URLSearchParams(location.search), IG = QS.get('cta') !== 'web', KEY = 'LUXREGEL';
 
 const INK = '#1e1b15', CRE = '#f3e8d2', WHT = '#fbf7ee', OX = '#8b0018', GOLD = '#C9A227', MUTED = '#6b645a',
   STONE = '#d8c6a3', STONE2 = '#b9a37c', CAB = '#2b2440', SAN = '#8e2350', SAND = '#e6cf98', GAL = '#8c8478', NIGHT = '#1a1420';

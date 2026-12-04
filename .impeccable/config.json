@@ -31,6 +31,15 @@
         ],
         "createdAt": "2026-11-26T19:25:18.799Z",
         "reason": "agent: #f3e8d2 is the VinoVonk house cream from _shared/brand/style-guide.md, same as lemo-portstijlen"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "lemo-lux-vitis/index.html"
+        ],
+        "createdAt": "2026-12-04T10:57:20.496Z",
+        "reason": "VinoVonk-huisstijl: crème #f3e8d2 is de vaste achtergrond van alle VinoVonk lemo-films (zie lemo-kerstfles) en de brand style-guide"
       }
     ]
   }

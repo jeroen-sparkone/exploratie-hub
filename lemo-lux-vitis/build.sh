@@ -1,6 +1,6 @@
 #!/bin/sh
 # Eén commando: Lux Vitis-animatie (9:16, zonder stem)
-#   sh build.sh   events, muziek, readcheck, beeld IG (LUXVITIS) en web (vinovonk.com), master op -14 LUFS
+#   sh build.sh   events, muziek, readcheck, beeld IG (LUXREGEL) en web (vinovonk.com), master op -14 LUFS
 set -e
 LIB=${LIB:-$HOME/lemo-opuscar}
 export LIB
