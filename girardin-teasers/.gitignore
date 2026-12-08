@@ -1,0 +1,4 @@
+# Renders en bronvideo niet in git, net als bij de lemo-proeven
+renders/
+*.mp4
+.hyperframes/cache/

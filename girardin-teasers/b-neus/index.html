@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Serif"; font-weight: 900; src: url("assets/fonts/notoserif-900-latin.woff2") format("woff2"); }
+      @font-face { font-family: "Space Grotesk"; font-weight: 300 700; src: url("assets/fonts/spacegrotesk-latin.woff2") format("woff2"); }
+      :root { --ground: #14090b; --cream: #fff8f0; --gold: #c9a227; --oxblood: #8b0018; --serif: "Noto Serif", serif; --sans: "Space Grotesk", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--sans); color: var(--cream); background: var(--ground); }
+      .clip { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      video.cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #title { position: absolute; left: 120px; top: 300px; }
+      #title .k { display: inline-block; font-weight: 700; font-size: 28px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); background: rgba(20,9,11,.82); padding: 6px 14px; }
+      #title .h { display: block; width: max-content; font-family: var(--serif); font-weight: 900; font-size: 58px; line-height: 1; color: var(--cream); background: var(--oxblood); padding: 8px 16px 12px; margin-top: 6px; }
+      .w { position: absolute; left: 120px; font-family: var(--serif); font-weight: 900; font-size: 46px; line-height: 1; color: var(--cream);
+        -webkit-text-stroke: 8px #120608; paint-order: stroke fill; white-space: nowrap; }
+      .w .dot { color: var(--gold); }
+      .cap { position: absolute; left: 120px; width: 840px; top: 1060px; text-align: center; font-family: var(--sans); font-weight: 700; font-size: 64px; line-height: 1.1;
+        -webkit-text-stroke: 10px #120608; paint-order: stroke fill; }
+      .cap b { color: var(--gold); }
+      #end { background: var(--oxblood); }
+      #end .wrap { position: absolute; left: 120px; width: 768px; top: 380px; text-align: center; }
+      #end .l1 { font-weight: 600; font-size: 46px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
+      #end .l2 { font-family: var(--serif); font-weight: 900; font-size: 92px; line-height: 1.05; margin-top: 30px; }
+      #end .l3 { font-weight: 600; font-size: 52px; margin-top: 70px; }
+      #end .kw { display: inline-block; font-family: var(--serif); font-weight: 900; font-size: 84px; color: var(--oxblood); background: var(--gold); padding: 10px 40px; margin-top: 24px; }
+      #end .hd { font-weight: 500; font-size: 40px; margin-top: 40px; opacity: .85; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="14.2" data-width="1080" data-height="1920">
+
+      <!-- de opname: neus (bron 23.40-32.95), dan de mousse (bron 44.95-46.50) -->
+      <video id="v-neus" class="clip cam" src="assets/girardin-brut-edit.mp4" playsinline data-has-audio="true" data-volume="1"
+        data-start="0" data-duration="9.55" data-media-start="23.4" data-track-index="0"></video>
+      <video id="v-mousse" class="clip cam" src="assets/girardin-brut-edit.mp4" playsinline data-has-audio="true" data-volume="1"
+        data-start="9.55" data-duration="1.55" data-media-start="44.95" data-track-index="1"></video>
+
+      <div id="s-title" class="clip" data-start="0" data-duration="9.55" data-track-index="2" data-track-kind="graphics">
+        <div id="title"><div class="k">Appoggiature Brut</div><div class="h">In de neus</div></div>
+      </div>
+
+      <!-- de woorden, elk op het moment dat Jeroen ze zegt (bron 25.54 / 27.68 / 29.06 / 31.34 / 32.20) -->
+      <div id="s-words" class="clip" data-start="0" data-duration="9.55" data-track-index="3" data-track-kind="graphics" data-layout-allow-overlap>
+        <div id="w1" class="w" style="top: 430px"><span class="dot">·</span> Koekjesdeeg</div>
+        <div id="w2" class="w" style="top: 484px"><span class="dot">·</span> Appel</div>
+        <div id="w3" class="w" style="top: 538px"><span class="dot">·</span> Kaneel</div>
+        <div id="w4" class="w" style="top: 592px"><span class="dot">·</span> Peer</div>
+        <div id="w5" class="w" style="top: 646px"><span class="dot">·</span> Bloemig</div>
+      </div>
+
+      <div id="s-caps" class="clip" data-start="0" data-duration="11.1" data-track-index="4" data-track-kind="captions">
+        <div id="cg0" class="clip" data-start="0.04" data-duration="1.04"><div id="cap0" class="cap">Wat ik leuk vind aan</div></div>
+        <div id="cg1" class="clip" data-start="1.08" data-duration="0.88"><div id="cap1" class="cap">deze, die heeft een beetje</div></div>
+        <div id="cg2" class="clip" data-start="1.96" data-duration="2.3"><div id="cap2" class="cap">een <b>koekjesdeeg</b> in de neus.</div></div>
+        <div id="cg3" class="clip" data-start="4.28" data-duration="2.64"><div id="cap3" class="cap"><b>Appel</b>, een beetje <b>kaneel</b>, lekker</div></div>
+        <div id="cg4" class="clip" data-start="6.92" data-duration="2.63"><div id="cap4" class="cap">fris, <b>peer</b>, <b>bloemig.</b></div></div>
+        <div id="cg5" class="clip" data-start="9.55" data-duration="1.55"><div id="cap5" class="cap">Lekkere verfijnde <b>mousse.</b></div></div>
+      </div>
+
+      <div id="end" class="clip" data-start="11.1" data-duration="3.1" data-track-index="0">
+        <div class="wrap">
+          <div class="l1" id="e1">De hele blindproef</div>
+          <div class="l2" id="e2">Appoggiature Brut</div>
+          <div class="l3" id="e3">Reageer met</div>
+          <div class="kw" id="e4">KOEKJESDEEG</div>
+          <div class="hd" id="e5">@vinovonk</div>
+        </div>
+      </div>
+
+      <audio id="sfx-p1" class="clip" src="assets/sfx/pling.wav" data-start="2.14" data-duration="0.6" data-volume="0.3" data-track-index="5"></audio>
+      <audio id="sfx-p2" class="clip" src="assets/sfx/pling.wav" data-start="4.28" data-duration="0.6" data-volume="0.3" data-track-index="6"></audio>
+      <audio id="sfx-p3" class="clip" src="assets/sfx/pling.wav" data-start="5.66" data-duration="0.6" data-volume="0.3" data-track-index="5"></audio>
+      <audio id="sfx-p4" class="clip" src="assets/sfx/pling.wav" data-start="7.94" data-duration="0.6" data-volume="0.3" data-track-index="6"></audio>
+      <audio id="sfx-p5" class="clip" src="assets/sfx/pling.wav" data-start="8.8" data-duration="0.6" data-volume="0.3" data-track-index="5"></audio>
+      <audio id="sfx-w" class="clip" src="assets/sfx/whoosh.wav" data-start="11.0" data-duration="0.5" data-volume="0.35" data-track-index="6"></audio>
+      <audio id="sfx-ding" class="clip" src="assets/sfx/ding.wav" data-start="11.95" data-duration="1.0" data-volume="0.35" data-track-index="5"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const out = "power3.out";
+      tl.from("#title .k", { y: 20, opacity: 0, duration: 0.3, ease: out }, 0.0);
+      tl.from("#title .h", { y: 30, opacity: 0, duration: 0.35, ease: out }, 0.05);
+      // elk woord komt uit het glas (rond x 700, y 1150) en landt linksboven en landt in het lijstje
+      const at = [2.14, 4.28, 5.66, 7.94, 8.8];
+      at.forEach((t, i) => {
+        const id = "#w" + (i + 1);
+        tl.fromTo(id, { x: 520, y: 700 - i * 54, scale: 0.3, opacity: 0 },
+          { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.3)" }, t - 0.06);
+      });
+      const capAt = [0.04,1.08,1.96,4.28,6.92,9.55];
+      capAt.forEach((t, i) => tl.fromTo("#cap" + i, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.1 }, t));
+      tl.from(["#e1", "#e2"], { y: 40, opacity: 0, duration: 0.4, stagger: 0.1, ease: out }, 11.15);
+      tl.from("#e3", { opacity: 0, duration: 0.3 }, 11.55);
+      tl.from("#e4", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, 11.8);
+      tl.from("#e5", { opacity: 0, duration: 0.3 }, 11.85);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

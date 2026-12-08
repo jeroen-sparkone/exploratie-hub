@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Serif"; font-weight: 900; src: url("assets/fonts/notoserif-900-latin.woff2") format("woff2"); }
+      @font-face { font-family: "Space Grotesk"; font-weight: 300 700; src: url("assets/fonts/spacegrotesk-latin.woff2") format("woff2"); }
+      :root { --ground: #0b0506; --cream: #fff8f0; --gold: #c9a227; --oxblood: #8b0018; --serif: "Noto Serif", serif; --sans: "Space Grotesk", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--sans); color: var(--cream); background: var(--ground); }
+      .clip { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .fill { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .kicker { position: absolute; left: 120px; width: 768px; text-align: center; font-weight: 600; font-size: 38px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
+      .head { position: absolute; left: 120px; width: 768px; text-align: center; font-family: var(--serif); font-weight: 900; font-size: 88px; line-height: 1.04; }
+      .glass { position: absolute; top: 580px; width: 300px; height: 560px; }
+      .glass svg { width: 300px; height: 430px; overflow: visible; }
+      .glass .num { text-align: center; font-family: var(--serif); font-weight: 900; font-size: 72px; margin-top: 4px; color: var(--cream); }
+      .note { position: absolute; top: 545px; left: 120px; width: 768px; text-align: center; font-weight: 600; font-size: 46px; color: var(--gold); line-height: 1.2; }
+      #count { position: absolute; left: 120px; width: 768px; top: 860px; text-align: center; font-family: var(--serif); font-weight: 900; font-size: 300px; line-height: 1; color: var(--gold); }
+      .scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+        background: linear-gradient(180deg, rgba(11,5,6,.88) 0%, rgba(11,5,6,.6) 34%, rgba(11,5,6,.05) 58%, rgba(11,5,6,.45) 100%); }
+      .label { position: absolute; font-weight: 700; font-size: 40px; color: var(--ground); background: var(--gold); padding: 8px 18px; white-space: nowrap; }
+      #end { background: var(--oxblood); }
+      #end .wrap { position: absolute; left: 120px; width: 768px; top: 360px; text-align: center; }
+      #end .l1 { font-weight: 600; font-size: 46px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
+      #end .l2 { font-family: var(--serif); font-weight: 900; font-size: 92px; line-height: 1.05; margin-top: 30px; }
+      #end .l3 { font-weight: 600; font-size: 52px; margin-top: 70px; }
+      #end .kw { display: inline-block; font-family: var(--serif); font-weight: 900; font-size: 96px; color: var(--oxblood); background: var(--gold); padding: 10px 40px; margin-top: 24px; }
+      #end .hd { font-weight: 500; font-size: 40px; margin-top: 40px; opacity: .85; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16.25" data-width="1080" data-height="1920">
+
+      <!-- 1: de vraag en twee glazen zonder etiket -->
+      <div id="s-glazen" class="clip" data-start="0" data-duration="9.65" data-track-index="0" data-track-kind="graphics" data-layout-allow-overlap>
+        <div id="q-k" class="kicker" style="top: 1125px">Twee glazen, blind ingeschonken</div>
+        <div id="q-h" class="head" style="top: 330px">Welke lag zeven jaar op de gist?</div>
+
+        <div id="g1" class="glass" style="left: 170px">
+          <svg viewBox="0 0 300 470">
+            <defs><clipPath id="bowl1"><path d="M60 20 C40 140 50 240 150 280 C250 240 260 140 240 20 Z" /></clipPath></defs>
+            <rect id="wine1" x="0" y="80" width="300" height="220" fill="#d8c275" clip-path="url(#bowl1)" opacity=".85" />
+            <path d="M60 20 C40 140 50 240 150 280 C250 240 260 140 240 20" fill="none" stroke="#fff8f0" stroke-width="6" />
+            <path d="M150 280 L150 440 M90 450 L210 450" fill="none" stroke="#fff8f0" stroke-width="6" stroke-linecap="round" />
+          </svg>
+          <div class="num">1</div>
+        </div>
+        <div id="g2" class="glass" style="left: 560px">
+          <svg viewBox="0 0 300 470">
+            <defs><clipPath id="bowl2"><path d="M60 20 C40 140 50 240 150 280 C250 240 260 140 240 20 Z" /></clipPath></defs>
+            <rect id="wine2" x="0" y="80" width="300" height="220" fill="#d8c275" clip-path="url(#bowl2)" opacity=".85" />
+            <path id="g2-line" d="M60 20 C40 140 50 240 150 280 C250 240 260 140 240 20" fill="none" stroke="#fff8f0" stroke-width="6" />
+            <path d="M150 280 L150 440 M90 450 L210 450" fill="none" stroke="#fff8f0" stroke-width="6" stroke-linecap="round" />
+          </svg>
+          <div class="num" id="n2">2</div>
+        </div>
+
+        <div id="note1" class="note" style="top: 1120px">Glas 1: fris, citrus, appel</div>
+        <div id="note2" class="note" style="top: 1120px">Glas 2: romiger, meer diepgang</div>
+        <div id="reveal" class="note" style="top: 1110px; color: var(--gold); font-family: var(--serif); font-weight: 900; font-size: 64px">Glas 2. Zeven jaar.</div>
+      </div>
+
+      <div id="s-count" class="clip" data-start="5.65" data-duration="1.8" data-track-index="1" data-track-kind="graphics" data-layout-allow-overlap>
+        <div id="count"><span id="c3">3</span></div>
+      </div>
+
+      <!-- 2: de flessen -->
+      <div id="s-fles" class="clip" data-start="9.65" data-duration="3.85" data-track-index="0">
+        <img id="fles-img" class="fill" src="assets/flessen.jpg" style="object-position: 51% 50%" />
+        <div class="scrim"></div>
+        <div id="fles-dim" style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:#0b0506;opacity:0"></div>
+      </div>
+      <div id="s-fles-t" class="clip" data-start="9.65" data-duration="3.85" data-track-index="1" data-track-kind="graphics" data-layout-allow-overlap>
+        <div id="f-k" class="kicker" style="top: 300px">Appoggiature Hors du Temps</div>
+        <div id="f-h" class="head" style="top: 370px">De textuur verraadde het.</div>
+        <div id="lab" class="label" style="left: 390px; top: 1000px">7 jaar op de gist</div>
+        <div id="f2-k" class="kicker" style="top: 840px">Prijsverschil met de Brut</div>
+        <div id="f2-h" class="head" style="top: 900px; font-size: 150px; color: var(--gold)">€2</div>
+      </div>
+
+      <!-- 3: eindkaart -->
+      <div id="end" class="clip" data-start="13.45" data-duration="2.8" data-track-index="0">
+        <div class="wrap">
+          <div class="l1" id="e1">De hele blindproef</div>
+          <div class="l2" id="e2">Doe hem zelf thuis</div>
+          <div class="l3" id="e3">Reageer met</div>
+          <div class="kw" id="e4">BLINDPROEF</div>
+          <div class="hd" id="e5">@vinovonk</div>
+        </div>
+      </div>
+
+      <audio id="sfx-t1" class="clip" src="assets/sfx/tick.wav" data-start="2.4" data-duration="0.4" data-volume="0.35" data-track-index="5"></audio>
+      <audio id="sfx-t2" class="clip" src="assets/sfx/tick.wav" data-start="4" data-duration="0.4" data-volume="0.35" data-track-index="6"></audio>
+      <audio id="sfx-c3" class="clip" src="assets/sfx/tick.wav" data-start="5.65" data-duration="0.4" data-volume="0.5" data-track-index="5"></audio>
+      <audio id="sfx-c2" class="clip" src="assets/sfx/tick.wav" data-start="6.25" data-duration="0.4" data-volume="0.5" data-track-index="6"></audio>
+      <audio id="sfx-c1" class="clip" src="assets/sfx/tick.wav" data-start="6.85" data-duration="0.4" data-volume="0.5" data-track-index="5"></audio>
+      <audio id="sfx-pop" class="clip" src="assets/sfx/pop.wav" data-start="7.5" data-duration="0.6" data-volume="0.45" data-track-index="6"></audio>
+      <audio id="sfx-w1" class="clip" src="assets/sfx/whoosh.wav" data-start="9.55" data-duration="0.5" data-volume="0.35" data-track-index="5"></audio>
+      <audio id="sfx-w2" class="clip" src="assets/sfx/whoosh.wav" data-start="13.35" data-duration="0.5" data-volume="0.35" data-track-index="6"></audio>
+      <audio id="sfx-ding" class="clip" src="assets/sfx/ding.wav" data-start="14.2" data-duration="1.0" data-volume="0.35" data-track-index="5"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const out = "power3.out";
+      // de vraag staat er vanaf frame 0; de glazen schuiven zacht in
+      tl.from("#q-h", { y: 24, duration: 0.5, ease: out }, 0);
+      tl.from(["#g1", "#g2"], { y: 60, duration: 0.6, stagger: 0.12, ease: out }, 0);
+      tl.fromTo(["#wine1", "#wine2"], { attr: { y: 200 } }, { attr: { y: 110 }, duration: 1.2, ease: "power2.out" }, 0.3);
+      // glas 1, dan glas 2 lichten op
+      tl.set("#note2", { opacity: 0 }, 0); tl.set("#reveal", { opacity: 0 }, 0);
+      tl.to("#q-k", { opacity: 0, duration: 0.2 }, 2.25);
+      tl.fromTo("#note1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: out }, 2.4);
+      tl.to("#g2", { opacity: 0.3, duration: 0.25 }, 2.4);
+      tl.to("#note1", { opacity: 0, duration: 0.2 }, 3.9);
+      tl.to("#g2", { opacity: 1, duration: 0.25 }, 4);
+      tl.to("#g1", { opacity: 0.3, duration: 0.25 }, 4);
+      tl.fromTo("#note2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: out }, 4);
+      // aftellen: vraag en glazen gaan weg
+      tl.to(["#note2", "#q-h", "#g1", "#g2"], { opacity: 0, duration: 0.25 }, 5.5);
+      tl.fromTo("#c3", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power4.out" }, 5.65);
+      tl.set("#c3", { textContent: "2" }, 6.25);
+      tl.fromTo("#c3", { scale: 1.6 }, { scale: 1, duration: 0.2, ease: "power4.out", immediateRender: false }, 6.25);
+      tl.set("#c3", { textContent: "1" }, 6.85);
+      tl.fromTo("#c3", { scale: 1.6 }, { scale: 1, duration: 0.2, ease: "power4.out", immediateRender: false }, 6.85);
+      // onthulling: glas 2 komt terug, goud
+      tl.to("#g2", { opacity: 1, x: -195, scale: 1.25, transformOrigin: "50% 30%", duration: 0.45, ease: "back.out(1.4)" }, 7.45);
+      tl.to("#g2-line", { attr: { stroke: "#c9a227" }, duration: 0.3 }, 7.5);
+      tl.to("#n2", { opacity: 0, duration: 0.2 }, 7.5);
+      tl.fromTo("#reveal", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: out }, 7.75);
+      // flessen
+      tl.fromTo("#fles-img", { scale: 1.18 }, { scale: 1.04, duration: 3.85, ease: "power2.out" }, 9.65);
+      tl.from("#f-k", { y: 24, opacity: 0, duration: 0.3, ease: out }, 9.75);
+      tl.from("#f-h", { y: 40, opacity: 0, duration: 0.4, ease: out }, 9.85);
+      tl.from("#lab", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, 10.25);
+      tl.set(["#f2-k", "#f2-h"], { opacity: 0 }, 0);
+      tl.to(["#f-k", "#f-h", "#lab"], { opacity: 0, duration: 0.2 }, 11.85);
+      tl.to("#fles-dim", { opacity: 0.55, duration: 0.3 }, 11.85);
+      tl.fromTo("#f2-k", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: out }, 11.95);
+      tl.fromTo("#f2-h", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 12);
+      // eindkaart
+      tl.from(["#e1", "#e2"], { y: 40, opacity: 0, duration: 0.4, stagger: 0.1, ease: out }, 13.5);
+      tl.from("#e3", { opacity: 0, duration: 0.3 }, 13.9);
+      tl.from("#e4", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, 14.15);
+      tl.from("#e5", { opacity: 0, duration: 0.3 }, 14.2);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

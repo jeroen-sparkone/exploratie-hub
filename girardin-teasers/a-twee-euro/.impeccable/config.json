@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-12-07T15:23:55.055Z",
+        "reason": "VinoVonk huisstijl: Noto Serif 900 + Space Grotesk staan vast in global CLAUDE.md en brand style-guide"
+      }
+    ]
+  }
+}
