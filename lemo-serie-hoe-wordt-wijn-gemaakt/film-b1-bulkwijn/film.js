@@ -15,7 +15,7 @@ function ship(cx, wy, a) { if (a <= 0) return; const g = d.g, T = d.T, bob = Mat
   shade(() => { g.beginPath(); g.moveTo(cx - 420, wy - 200); g.lineTo(cx + 420, wy - 200); g.lineTo(cx + 340, wy + 40); g.lineTo(cx - 380, wy + 40); g.closePath(); }, HULL, 6, 10);
   g.fillStyle = OX; g.fillRect(cx - 404, wy - 150, 808, 22); g.restore(); }
 function backLabel(x, y, w, h, a, hi) { if (a <= 0) return; const g = d.g; g.save(); g.globalAlpha = a; shade(() => { g.beginPath(); g.rect(x, y, w, h); }, WHT, 6, 10); const n = 9, s = (h - 70) / n;
-  for (let i = 0; i < n; i++) { const Y = y + 50 + s * (i + .5); if (hi[i]) { g.fillStyle = GOLD; g.fillRect(x + 14, Y - s * .42, (w - 28) * hi[i], s * .84); } d.seed(41 + i * 5); g.fillStyle = i === 0 ? OX : 'rgba(30,27,21,.55)'; g.fillRect(x + 34, Y - 7, (w - 68) * (i === 0 ? .6 : .45 + d.rnd() * .45), 14); } g.restore(); }
+  for (let i = 0; i < n; i++) { const Y = y + 50 + s * (i + .5); if (hi[i]) { g.fillStyle = OX; g.fillRect(x + 14, Y - s * .42, (w - 28) * hi[i], s * .84); } d.seed(41 + i * 5); g.fillStyle = hi[i] > .5 ? WHT : i === 0 ? OX : 'rgba(30,27,21,.55)'; g.fillRect(x + 34, Y - 7, (w - 68) * (i === 0 ? .6 : .45 + d.rnd() * .45), 14); } g.restore(); }
 function dashed(x1, y1, x2, y2, a) { if (a <= 0) return; const g = d.g; g.save(); g.globalAlpha = a; g.setLineDash([18, 16]); g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.restore(); }
 
 run({ key: 'BULKWIJN', doel: 'het artikel', hook: L(['Wat is', 'bulkwijn?'], ['What is', 'bulk wine?']), hookSize: 104,
