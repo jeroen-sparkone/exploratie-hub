@@ -7,8 +7,8 @@ const g = cv.getContext('2d');
 for (const f of ['900 40px NotoSerif', '500 40px Grotesk', '700 40px Grotesk']) await document.fonts.load(f, 'Brunello 95%');
 const QS = new URLSearchParams(location.search), IG = QS.get('cta') !== 'web', KEY = 'LUXREGEL';
 
-const INK = '#1e1b15', CRE = '#f3e8d2', WHT = '#fbf7ee', OX = '#8b0018', GOLD = '#C9A227', MUTED = '#6b645a',
-  STONE = '#d8c6a3', STONE2 = '#b9a37c', CAB = '#2b2440', SAN = '#8e2350', SAND = '#e6cf98', GAL = '#8c8478', NIGHT = '#1a1420';
+const INK = '#1e1b15', CRE = '#fff8f0', WHT = '#fff8f0', OX = '#8b0018', MUTED = '#6b645a',
+  STONE = '#d8c6a3', STONE2 = '#b9a37c', CAB = '#2b2440', SAN = '#8e2350', SAND = '#e6cf98', GAL = '#8c8478';
 
 // ---------- kit ----------
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -54,7 +54,7 @@ function gate(cx, y, o = {}) {
   g.save(); g.globalAlpha *= o.a ?? 1;
   // binnenkant
   g.fillStyle = o.inside || '#2a2118'; g.beginPath(); g.moveTo(cx - w / 2 + pw, y); g.lineTo(cx - w / 2 + pw, top + 170); g.arc(cx, top + 170, w / 2 - pw, Math.PI, 0); g.lineTo(cx + w / 2 - pw, y); g.closePath(); g.fill();
-  if (o.light) { const gr = g.createRadialGradient(cx, y - 200, 20, cx, y - 200, 420); gr.addColorStop(0, `rgba(255,214,120,${.9 * o.light})`); gr.addColorStop(1, 'rgba(255,214,120,0)'); g.fillStyle = gr; g.fill(); }
+  if (o.light) { const gr = g.createRadialGradient(cx, y - 200, 20, cx, y - 200, 420); gr.addColorStop(0, `rgba(255,248,240,${.9 * o.light})`); gr.addColorStop(1, 'rgba(255,248,240,0)'); g.fillStyle = gr; g.fill(); }
   // vleugels (dicht = 1 - open)
   const op = o.open ?? 0, iw = w / 2 - pw;
   if (op < 1) { g.fillStyle = '#5a3b22'; for (const s of [-1, 1]) { const ww = iw * (1 - op); g.fillRect(s < 0 ? cx - iw : cx + iw - ww, top + 170 - (op < .01 ? iw : 0) * 0, ww, y - top - 170);
@@ -67,16 +67,16 @@ function gate(cx, y, o = {}) {
   g.fillStyle = STONE2; for (let i = 0; i < 9; i++) { const a = Math.PI + Math.PI * (i + .5) / 9; g.save(); g.translate(cx + Math.cos(a) * (w / 2 - pw / 2), top + 170 + Math.sin(a) * (w / 2 - pw / 2)); g.rotate(a); g.fillRect(-3, -pw / 2, 6, pw); g.restore(); }
   g.restore();
   // bord boven de boog
-  if (o.sign) { const sw = o.signW || 600; g.save(); g.globalAlpha *= o.a ?? 1; g.fillStyle = o.signCol || INK; g.beginPath(); g.roundRect(cx - sw / 2, top - 150, sw, 104, 14); g.fill();
-    g.restore(); text(o.sign, cx, top - 82, { size: 44, sp: 3, col: o.signText || GOLD, a: o.a ?? 1, deco: o.deco }); }
-  if (o.plate) { g.save(); g.globalAlpha *= o.a ?? 1; g.fillStyle = WHT; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.roundRect(cx - 230, top + 60, 460, 86, 10); g.fill(); g.stroke(); g.restore();
+  if (o.sign) { const sw = o.signW || 600; g.save(); g.globalAlpha *= o.a ?? 1; g.fillStyle = o.signCol || INK; g.beginPath(); g.rect(cx - sw / 2, top - 150, sw, 104); g.fill();
+    g.restore(); text(o.sign, cx, top - 82, { size: 44, sp: 3, col: o.signText || WHT, a: o.a ?? 1, deco: o.deco }); }
+  if (o.plate) { g.save(); g.globalAlpha *= o.a ?? 1; g.fillStyle = WHT; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.rect(cx - 230, top + 60, 460, 86); g.fill(); g.stroke(); g.restore();
     text(o.plate, cx, top + 118, { size: 40, col: OX, a: o.a ?? 1, deco: o.deco }); }
 }
 function stamp(x, y, s, l, t0) {
   if (l < t0) return; const u = P(l, t0, t0 + .22), sc = lerp(2.6, 1, eOut(u)), a = clamp(u * 3);
   g.save(); g.translate(x, y); g.rotate(-.14); g.scale(sc, sc); g.globalAlpha = a;
-  g.strokeStyle = OX; g.lineWidth = 12; g.beginPath(); g.roundRect(-330, -78, 660, 156, 18); g.stroke();
-  g.lineWidth = 4; g.beginPath(); g.roundRect(-308, -58, 616, 116, 10); g.stroke();
+  g.strokeStyle = OX; g.lineWidth = 12; g.beginPath(); g.rect(-330, -78, 660, 156); g.stroke();
+  g.lineWidth = 4; g.beginPath(); g.rect(-308, -58, 616, 116); g.stroke();
   g.font = '900 104px NotoSerif'; g.textAlign = 'center'; g.fillStyle = OX; g.letterSpacing = '6px'; g.fillText(s, 0, 36);
   if (TX && a > .5) TX.push({ id: s, text: s, x0: x - 300, y0: y - 60, x1: x + 300, y1: y + 60 });
   g.restore();
@@ -116,8 +116,8 @@ function sRegel(l) {
 function sAfgewezen(l) {
   field(CRE); grain();
   const r = rise(l, .1); text('Lux Vitis 2023', W / 2, 250, { f: 'NotoSerif', w: 900, size: 80, a: r.a, dy: r.dy });
-  const r1 = rise(l, 1.2); text('95% Cabernet Sauvignon', W / 2, 1720, { size: 52, col: CAB, a: r1.a, dy: r1.dy });
-  text('5% Sangiovese', W / 2, 1790, { size: 52, col: SAN, a: r1.a, dy: r1.dy });
+  const r1 = rise(l, 1.2); text('95% Cabernet Sauvignon', W / 2, 1720, { size: 52, col: INK, a: r1.a, dy: r1.dy });
+  text('5% Sangiovese', W / 2, 1790, { size: 52, col: OX, a: r1.a, dy: r1.dy });
   gate(W / 2, 1100, { sign: 'BRUNELLO DI MONTALCINO', signW: 720, plate: '100% SANGIOVESE', open: 1 - K(l, 1.9, 2.25) });
   const arrive = K(l, .2, 1.8); bunch(W / 2, lerp(1950, 1280, arrive), l, { march: arrive < 1, look: l > 2.3 ? -1 : 0 });
   stamp(W / 2, 830, 'AFGEWEZEN', l, 2.35);
@@ -165,10 +165,10 @@ function sWijngaarden(l) {
   const rb = rise(l, 1.6); text('Caselli · 430 m', 800, 1780, { size: 44, a: rb.a, dy: rb.dy }); text('galestro · Sangiovese', 800, 1840, { size: 40, col: MUTED, a: rb.a, dy: rb.dy });
 }
 function sPrijs(l) {
-  field(NIGHT);
+  field(OX);
   const n = Math.round(180 * eOut(P(l, .2, 1.2))), r = rise(l, .1);
   text(`€${n}`, W / 2, 860, { f: 'NotoSerif', w: 900, size: 230, col: WHT, a: r.a, id: 'prijs', deco: n < 180 });
-  const r1 = rise(l, 1.2); text('tot €200', W / 2, 1010, { size: 72, col: GOLD, a: r1.a, dy: r1.dy });
+  const r1 = rise(l, 1.2); text('tot €200', W / 2, 1010, { size: 72, col: WHT, a: r1.a, dy: r1.dy });
   const r2 = rise(l, 1.6); text('Is hij dat waard?', W / 2, 1300, { f: 'NotoSerif', w: 900, size: 92, col: WHT, a: r2.a, dy: r2.dy });
 }
 function sEinde(l) {
@@ -176,7 +176,7 @@ function sEinde(l) {
   const r = rise(l, .1); text('Lux Vitis 2023', W / 2, 640, { f: 'NotoSerif', w: 900, size: 116, a: r.a, dy: r.dy });
   text('Tenuta Luce · Toscana IGT', W / 2, 730, { size: 46, col: MUTED, a: r.a, dy: r.dy });
   const r1 = rise(l, .5); text(IG ? 'Wil je mijn recensie lezen?' : 'Mijn recensie lees je op', W / 2, 960, { size: 50, a: r1.a, dy: r1.dy, id: IG ? 'cta1' : 'cta1w' });
-  const sc = backOut(P(l, .8, 1.3)); if (sc > 0) { g.save(); g.translate(W / 2, 1110); g.scale(sc, sc); g.fillStyle = OX; g.beginPath(); g.roundRect(-380, -70, 760, 140, 70); g.fill(); g.restore();
+  const sc = backOut(P(l, .8, 1.3)); if (sc > 0) { g.save(); g.translate(W / 2, 1110); g.scale(sc, sc); g.fillStyle = OX; g.beginPath(); g.rect(-380, -70, 760, 140); g.fill(); g.restore();
     text(IG ? `Reageer met ${KEY}` : 'vinovonk.com', W / 2, 1132, { size: IG ? 60 : 68, col: WHT, a: clamp(sc), id: 'chip' }); }
   if (IG) { const r2 = rise(l, 1.0); text('en ik stuur je het artikel in je DM', W / 2, 1260, { size: 42, col: MUTED, a: r2.a, dy: r2.dy }); }
   const r3 = rise(l, 1.0); text('Fles ontvangen als persmonster', W / 2, 1700, { size: 36, col: MUTED, a: r3.a, dy: r3.dy });
