@@ -65,9 +65,19 @@ gold al, maar het script herkende ze niet. Herkenning: een topic dat met `lemo-`
 
 - **Status:** op dit moment waren 7 van de 11 gelabelde reels al gemeten. De regel kijkt alleen
   naar de herkomst van de video, niet naar de views.
-- **Nog open:** zes al gelabelde reels zijn ook niet gefilmd: 7585216, 7585217, 7585218 en
-  7593160 (portanimaties), 7887145 (Lemo-film 04) en 7241195 (gerenderde teaser). Ze staan nog
-  in het register en tellen mee in de score tot Jeroen beslist.
+
+## Wijziging 21-12-2026 (2), tijdens de test
+
+Zes gelabelde reels zijn geschrapt omdat ze niet gefilmd zijn: 7585216, 7585217, 7585218 en
+7593160 (portanimaties), 7887145 (Lemo-film 04) en 7241195 (gerenderde teaser). Het doel gaat van
+20 naar 14 gemeten reels. De drie eisen voor "geslaagd" blijven gelijk.
+
+- **Status:** 7 van de 11 toen gelabelde reels waren al gemeten, dus dit is geen vooraf vastgelegde
+  regel. Gekozen op de herkomst van de video en de aantallen per groep, zonder de views per groep
+  te bekijken.
+- **Samenstelling:** 7 hoog, 5 laag, 2 neutraal. Valt er één lage reel weg, dan is de uitslag
+  onbeslist.
+- **Register:** de zes regels blijven in `data/vooruit.jsonl` staan; het script slaat ze over.
 
 ## Gebruik
 

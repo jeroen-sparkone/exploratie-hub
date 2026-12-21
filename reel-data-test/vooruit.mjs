@@ -8,7 +8,10 @@ const pipeline = path.join(here, '..', '..', '_shared', 'pipeline');
 const runsDir = path.join(pipeline, 'blotato-dumps', 'runs');
 const registerPath = path.join(here, 'data', 'vooruit.jsonl');
 
-export const TARGET = 20;
+export const TARGET = 14; // was 20, zie de tweede wijziging van 21-12-2026
+// Gelabeld maar niet gefilmd: blijven in het register staan, tellen niet mee.
+export const GESCHRAPT = new Set(['7585216', '7585217', '7585218', '7593160', '7887145', '7241195']);
+export const actief = (register) => register.filter((r) => !GESCHRAPT.has(String(r.scheduleId)));
 export const GROUPS = { vraag: 'hoog', verhaal: 'hoog', getal: 'laag', product: 'laag', verrassing: 'neutraal', cta: 'neutraal' };
 
 export const median = (values) => {
@@ -105,7 +108,7 @@ function add(id, label) {
   if (!id || !GROUPS[label]) throw new Error(`gebruik: add <schedule-id> <${Object.keys(GROUPS).join('|')}>`);
   const register = readRegister();
   if (register.some((r) => r.scheduleId === String(id))) throw new Error(`${id} is al gelabeld`);
-  if (register.length >= TARGET) throw new Error(`register is vol (${TARGET})`);
+  if (actief(register).length >= TARGET) throw new Error(`register is vol (${TARGET})`);
   const item = latestDump('schedules-').items.find((i) => String(i.id) === String(id));
   if (!item) throw new Error(`${id} staat niet in de nieuwste dump`);
   if (!isEligible(item, Date.now())) throw new Error(`${id} telt niet mee: geen gewone @vinovonk-reel of al voorbij de geplande tijd`);
@@ -122,7 +125,8 @@ function add(id, label) {
 }
 
 function score() {
-  const register = readRegister();
+  const alles = readRegister();
+  const register = actief(alles);
   const queue = readQueue();
   // data-herzien: dezelfde reels na het herstel van de koppelfout in performance.jsonl (24-11-2026).
   const history = [...readJson(path.join(here, 'data-herzien/train.json')), ...readJson(path.join(here, 'data-herzien/truth.json'))]
@@ -140,7 +144,7 @@ function score() {
     if (m) measured.push({ ...r, postId: String(post.id), views: m.views, index: m.views / baseline(r.podcast) });
   }
   const baselines = { reels: history.length, podcast: baseline(true), overig: baseline(false) };
-  console.log(JSON.stringify({ gelabeld: register.length, gepubliceerd: published, ...verdict(measured), baseline: baselines }));
+  console.log(JSON.stringify({ gelabeld: register.length, geschrapt: alles.length - register.length, gepubliceerd: published, ...verdict(measured), baseline: baselines }));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

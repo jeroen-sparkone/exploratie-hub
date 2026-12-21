@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { captionKeyword, closestToDay7, isEligible, isLemo, isRendered, verdict } from './vooruit.mjs';
+import { actief, captionKeyword, closestToDay7, isEligible, isLemo, isRendered, verdict } from './vooruit.mjs';
 
 test('artikelteasers en kaarten uit de wachtrij vallen af, gefilmde reels niet', () => {
   const queue = [
@@ -29,6 +29,10 @@ test('Lemo-animaties vallen af op topic en tijdstip', () => {
   assert.equal(isLemo('8102447', '2027-01-01T16:00:00.000Z', []), true);
 });
 
+test('geschrapte reels tellen niet mee', () => {
+  assert.deepEqual(actief([{ scheduleId: '7887145' }, { scheduleId: '6893741' }]), [{ scheduleId: '6893741' }]);
+});
+
 const now = Date.parse('2026-11-23T12:00:00Z');
 const item = (target, scheduledAt = '2026-11-24T12:00:00Z', id = '32003') => ({ account: { id }, scheduledAt, draft: { target: { targetType: 'instagram', mediaType: 'reel', ...target } } });
 const rows = (label, values) => values.map((index) => ({ label, index }));
@@ -46,7 +50,7 @@ test('kiest de meting het dichtst bij dag 7 binnen dag 5 tot 21', () => {
   assert.equal(closestToDay7([{ views: 1, days_since_post: 2 }]), null);
 });
 
-test('onder de 20 metingen geen uitslag', () => {
+test('onder de 14 metingen geen uitslag', () => {
   assert.equal(verdict([...rows('vraag', [9, 9, 9, 9, 9]), ...rows('getal', [1, 1, 1, 1, 1])]).uitslag, 'loopt nog');
 });
 
