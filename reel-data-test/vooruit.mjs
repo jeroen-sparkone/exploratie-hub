@@ -27,6 +27,13 @@ export function isRendered(text, scheduleId, queue) {
   return queue.some((q) => RENDERED.has(q.type)
     && ((keyword && q.keyword?.toUpperCase() === keyword) || (scheduleId && String(q.scheduleId) === String(scheduleId))));
 }
+// Lemo-animaties zijn gerenderd, niet gefilmd. Wijziging 21-12-2026. Herkenning via het topic in
+// status.jsonl op hetzelfde tijdstip; LEMO_IDS is voor regels die daar als backfill staan.
+export const LEMO_IDS = new Set(['8102447']);
+export function isLemo(scheduleId, scheduledAt, status) {
+  return LEMO_IDS.has(String(scheduleId)) || status.some((s) => s.lane === 'ig-vinovonk'
+    && /^lemo-/.test(s.topic ?? '') && Date.parse(s.scheduled) === Date.parse(scheduledAt));
+}
 export const hookKey = (text) => (text ?? '').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 120);
 
 export function isEligible(item, now) {
@@ -68,6 +75,7 @@ const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const readJsonl = (file) => fs.readFileSync(file, 'utf8').trim().split('\n')
   .map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
 const readQueue = () => readJsonl(path.join(pipeline, 'video-queue.jsonl'));
+const readStatus = () => readJsonl(process.env.PIPELINE_STATUS_PATH || path.join(pipeline, 'status.jsonl'));
 const readRegister = () => (fs.existsSync(registerPath)
   ? fs.readFileSync(registerPath, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 
@@ -86,8 +94,10 @@ function scan() {
   const candidates = items.filter((i) => isEligible(i, Date.now()) && !known.has(String(i.id)))
     .sort((a, b) => a.scheduledAt.localeCompare(b.scheduledAt));
   const rendered = candidates.filter((i) => isRendered(i.draft.content.text, i.id, queue));
-  const open = candidates.filter((i) => !rendered.includes(i));
-  console.log(`dump ${run}: ${open.length} nog te labelen, ${rendered.length} uitgesloten als artikelteaser of kaart`);
+  const status = readStatus();
+  const lemo = candidates.filter((i) => !rendered.includes(i) && isLemo(i.id, i.scheduledAt, status));
+  const open = candidates.filter((i) => !rendered.includes(i) && !lemo.includes(i));
+  console.log(`dump ${run}: ${open.length} nog te labelen, ${rendered.length} uitgesloten als artikelteaser of kaart, ${lemo.length} als Lemo-animatie`);
   for (const i of open) console.log(`${i.id} | ${i.scheduledAt} | ${i.draft.content.text.slice(0, 100).replace(/\s+/g, ' ')}`);
 }
 
@@ -101,6 +111,7 @@ function add(id, label) {
   if (!isEligible(item, Date.now())) throw new Error(`${id} telt niet mee: geen gewone @vinovonk-reel of al voorbij de geplande tijd`);
   const text = item.draft.content.text;
   if (isRendered(text, id, readQueue())) throw new Error(`${id} is een artikelteaser of kaart uit de video-pijplijn en telt niet mee`);
+  if (isLemo(id, item.scheduledAt, readStatus())) throw new Error(`${id} is een Lemo-animatie en telt niet mee`);
   const row = {
     scheduleId: String(id), scheduledAt: item.scheduledAt, gelabeldOp: new Date().toISOString(), label,
     podcast: isPodcast(text), collab: (item.draft.target.collaborators ?? []).length > 0,

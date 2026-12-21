@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { captionKeyword, closestToDay7, isEligible, isRendered, verdict } from './vooruit.mjs';
+import { captionKeyword, closestToDay7, isEligible, isLemo, isRendered, verdict } from './vooruit.mjs';
 
 test('artikelteasers en kaarten uit de wachtrij vallen af, gefilmde reels niet', () => {
   const queue = [
@@ -16,6 +16,17 @@ test('artikelteasers en kaarten uit de wachtrij vallen af, gefilmde reels niet',
   assert.equal(isRendered('Reageer met ZWAREFLES en ik stuur', '1', queue), false);
   assert.equal(isRendered('Geen keyword hier', '999', queue), true);
   assert.equal(isRendered('Geen keyword hier', '1', queue), false);
+});
+
+test('Lemo-animaties vallen af op topic en tijdstip', () => {
+  const status = [
+    { lane: 'ig-vinovonk', topic: 'lemo-film-17-broodgeur', scheduled: '2026-12-29T17:00:00+01:00' },
+    { lane: 'tiktok-jeroenvonk', topic: 'lemo-film-b1-bulkwijn', scheduled: '2026-12-13T18:00:00.000Z' },
+  ];
+  assert.equal(isLemo('1', '2026-12-29T16:00:00.000Z', status), true);
+  assert.equal(isLemo('1', '2026-12-29T20:00:00.000Z', status), false);
+  assert.equal(isLemo('1', '2026-12-13T18:00:00.000Z', status), false);
+  assert.equal(isLemo('8102447', '2027-01-01T16:00:00.000Z', []), true);
 });
 
 const now = Date.parse('2026-11-23T12:00:00Z');

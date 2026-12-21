@@ -57,6 +57,18 @@ zonder naar het account of de soort media te kijken. Na het herstel zijn er 26 e
 reels in plaats van 23. De mediaan is 496,5 views met een podcastvermelding (was 451) en 374
 zonder (was 347).
 
+## Wijziging 21-12-2026, tijdens de test
+
+Lemo-animaties tellen niet mee bij nieuwe labels. De eerdere regel "alleen zelf gefilmde reels"
+gold al, maar het script herkende ze niet. Herkenning: een topic dat met `lemo-` begint op
+`ig-vinovonk` in `status.jsonl`, op hetzelfde tijdstip, plus schedule-id 8102447.
+
+- **Status:** op dit moment waren 7 van de 11 gelabelde reels al gemeten. De regel kijkt alleen
+  naar de herkomst van de video, niet naar de views.
+- **Nog open:** zes al gelabelde reels zijn ook niet gefilmd: 7585216, 7585217, 7585218 en
+  7593160 (portanimaties), 7887145 (Lemo-film 04) en 7241195 (gerenderde teaser). Ze staan nog
+  in het register en tellen mee in de score tot Jeroen beslist.
+
 ## Gebruik
 
 ```bash
